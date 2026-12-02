@@ -11,7 +11,7 @@
 * **Terminal Identifier:** `skandakn252@1BI25CS252`
 * **Semester & Section:** 3rd Semester B.E. (CSE)
 * **GitHub Profile:** [@skandakn](https://github.com/skandakn)
-* **Repository:** [BCS358C-Project-Management-with-Git](https://github.com/skandakn/BCS358C-Project-Management-with-Git)
+* **Repository:** [gitlabexperiments](https://github.com/skandakn/gitlabexperiments)
 
 ---
 
@@ -26,6 +26,11 @@
 | **5** | Fetching and Rebasing | `exp5/` | [exp5.png](screenshots/exp5.png) |
 | **6** | Collaboration & Merging with Custom Commit Messages | `exp6/` | [exp6.png](screenshots/exp6.png) |
 | **7** | Git Tags and Releases | `exp7/` | [exp7.png](screenshots/exp7.png) |
+| **8** | Advanced Git Operations (Cherry-Picking Commits) | `exp8/` | [exp8.png](screenshots/exp8.png) |
+| **9** | Analysing Git History (`git show` Commit Details) | `exp9/` | [exp9.png](screenshots/exp9.png) |
+| **10** | Analysing Git History (Filter by Author & Date Range) | `exp10/` | [exp10.png](screenshots/exp10.png) |
+| **11** | Analysing Git History (Display Last Five Commits) | `exp11/` | [exp11.png](screenshots/exp11.png) |
+| **12** | Changing Git History (Undo Commit via `git revert`) | `exp12/` | [exp12.png](screenshots/exp12.png) |
 
 ---
 
@@ -505,6 +510,414 @@ index 0000000..23b0826
 ### **Execution Screenshot:**
 <div align="center">
   <img src="screenshots/exp7.png" alt="Experiment 7 Execution" width="900px" style="border:1px solid #555; border-radius:6px;"/>
+</div>
+
+---
+
+## **Experiment 8. Advanced Git Operations (Cherry-Picking Commits)**
+
+### **Aim / Problem Statement:**
+Write the command to cherry-pick a range of commits from `source-branch` to the current branch (`target-branch`).
+
+### **Theoretical Concept:**
+`git cherry-pick` selectively applies the changes introduced by one or more existing commits from another branch onto the currently checked-out branch as new commits. Using commit range syntax `A^..B` (where `A^` is the parent of the starting commit `A`), developers can cleanly port an exact sequence of feature commits (`c2` through `c4`) without merging unrelated branch history.
+
+### **Step-by-Step Procedure:**
+1. Create and enter workspace: `mkdir exp8 && cd exp8 && git init`
+2. Configure credentials and create baseline commit on `main`:
+   - `echo "Hello" >> file1.txt`
+   - `git add file1.txt && git commit -m "1st commit"`
+3. Create `source-branch` and add four sequential commits (`c1`–`c4`):
+   - `git checkout -b source-branch`
+   - Create `f1.txt`..`f4.txt` and commit as `"commit c1"`..`"commit c4"`
+4. View commit hashes: `git log --oneline`
+5. Switch back to `main` and create `target-branch`:
+   - `git checkout main`
+   - `git checkout -b target-branch`
+6. Cherry-pick commits `c2` through `c4`:
+   - `git cherry-pick 00c1dd0^..cfddffd`
+
+### **Terminal Output:**
+```text
+skandakn252@1BI25CS252:~/skandakn252$ mkdir exp8
+skandakn252@1BI25CS252:~/skandakn252$ cd exp8
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git init
+Initialized empty Git repository in /home/skandakn252/skandakn252/exp8/.git/
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git config --global user.name "skandakn252"
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git config --global user.email "skandakn252@gmail.com"
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git config --list
+user.name=skandakn252
+user.email=skandakn252@gmail.com
+advice.defaultbranchname=false
+init.defaultbranch=main
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+skandakn252@1BI25CS252:~/skandakn252/exp8$ echo "Hello" >> file1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git add file1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git commit -m "1st commit"
+[main (root-commit) a0495d6] 1st commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git checkout -b source-branch
+Switched to a new branch 'source-branch'
+skandakn252@1BI25CS252:~/skandakn252/exp8$ echo "Feature 1" >> f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git add f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git commit -m "commit c1"
+[source-branch 38368d3] commit c1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ echo "Feature 2" >> f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git add f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git commit -m "commit c2"
+[source-branch 00c1dd0] commit c2
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ echo "Feature 3" >> f3.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git add f3.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git commit -m "commit c3"
+[source-branch c6b2471] commit c3
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f3.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ echo "Feature 4" >> f4.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git add f4.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git commit -m "commit c4"
+[source-branch cfddffd] commit c4
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f4.txt
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git log --oneline
+cfddffd (HEAD -> source-branch) commit c4
+c6b2471 commit c3
+00c1dd0 commit c2
+38368d3 commit c1
+a0495d6 (main) 1st commit
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git checkout main
+Switched to branch 'main'
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git checkout -b target-branch
+Switched to a new branch 'target-branch'
+skandakn252@1BI25CS252:~/skandakn252/exp8$ git cherry-pick 00c1dd0^..cfddffd
+[target-branch 426552a] commit c2
+ Date: Thu Nov 26 13:42:41 2026 +0530
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f2.txt
+[target-branch f6e3f36] commit c3
+ Date: Thu Nov 26 13:43:10 2026 +0530
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f3.txt
+[target-branch 2cb9212] commit c4
+ Date: Thu Nov 26 13:43:32 2026 +0530
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f4.txt
+```
+
+### **Execution Screenshot:**
+<div align="center">
+  <img src="screenshots/exp8.png" alt="Experiment 8 Execution" width="900px" style="border:1px solid #555; border-radius:6px;"/>
+</div>
+
+---
+
+## **Experiment 9. Analysing Git History (`git show` Commit Details)**
+
+### **Aim / Problem Statement:**
+Given a commit ID, use Git to view the details of that specific commit, including the author, date, commit message, and diff patch.
+
+### **Theoretical Concept:**
+`git show <commit-id>` inspects any Git object (most commonly a commit). For a commit hash, it prints complete commit metadata—full SHA-1 ID, author name/email, timestamp, commit message—alongside the exact unified diff introduced by that snapshot.
+
+### **Step-by-Step Procedure:**
+1. Create and enter workspace: `mkdir exp9 && cd exp9 && git init`
+2. Configure user name and email:
+   - `git config --global user.name "skandakn252"`
+   - `git config --global user.email "skandakn252@gmail.com"`
+3. Create and commit two files (`f1.txt` and `f2.txt`):
+   - `echo "Feature 1" >> f1.txt && git add f1.txt && git commit -m "1st Commit"`
+   - `echo "Feature 2" >> f2.txt && git add f2.txt && git commit -m "2nd Commit"`
+4. Retrieve target commit hash: `git log --oneline`
+5. Inspect details of the first commit: `git show d4eed96`
+
+### **Terminal Output:**
+```text
+skandakn252@1BI25CS252:~/skandakn252$ mkdir exp9
+skandakn252@1BI25CS252:~/skandakn252$ cd exp9
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git init
+Initialized empty Git repository in /home/skandakn252/skandakn252/exp9/.git/
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git config --global user.name "skandakn252"
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git config --global user.email "skandakn252@gmail.com"
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git config --list
+user.name=skandakn252
+user.email=skandakn252@gmail.com
+advice.defaultbranchname=false
+init.defaultbranch=main
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+skandakn252@1BI25CS252:~/skandakn252/exp9$ echo "Feature 1" >> f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git add f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git commit -m "1st Commit"
+[main (root-commit) d4eed96] 1st Commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp9$ echo "Feature 2" >> f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git add f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git commit -m "2nd Commit"
+[main 97e9211] 2nd Commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git log --oneline
+97e9211 (HEAD -> main) 2nd Commit
+d4eed96 1st Commit
+skandakn252@1BI25CS252:~/skandakn252/exp9$ git show d4eed96
+commit d4eed965bbdb0561276536872e95e075772afbe3
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:03:40 2026 +0530
+
+    1st Commit
+
+diff --git a/f1.txt b/f1.txt
+new file mode 100644
+index 0000000..f00e323
+--- /dev/null
++++ b/f1.txt
+@@ -0,0 +1 @@
++Feature 1
+```
+
+### **Execution Screenshot:**
+<div align="center">
+  <img src="screenshots/exp9.png" alt="Experiment 9 Execution" width="900px" style="border:1px solid #555; border-radius:6px;"/>
+</div>
+
+---
+
+## **Experiment 10. Analysing Git History (Filter by Author & Date Range)**
+
+### **Aim / Problem Statement:**
+Write the Git command to display all commits made by a specific author (`skandakn252`) within a specified date range (`2026-09-15` to `2026-11-26`).
+
+### **Theoretical Concept:**
+`git log` supports rich history filtering flags: `--author="<pattern>"` restricts output to commits whose author field matches the string, while `--since="<date>"` (or `--after`) and `--until="<date>"` (or `--before`) bound the chronological commit window. Combining these flags is essential for auditing contributor activity over specific release cycles.
+
+### **Step-by-Step Procedure:**
+1. Create and enter workspace: `mkdir exp10 && cd exp10 && git init`
+2. Configure user name (`skandakn252`) and email (`skandakn252@gmail.com`)
+3. Create three sequential commits across `f1.txt`, `f2.txt`, and `f3.txt`
+4. Verify commit log: `git log --oneline`
+5. Filter commits by author and date range:
+   - `git log --author="skandakn252" --since="2026-09-15" --until="2026-11-26"`
+
+### **Terminal Output:**
+```text
+skandakn252@1BI25CS252:~/skandakn252$ mkdir exp10
+skandakn252@1BI25CS252:~/skandakn252$ cd exp10
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git init
+Initialized empty Git repository in /home/skandakn252/skandakn252/exp10/.git/
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git config --global user.name "skandakn252"
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git config --global user.email "skandakn252@gmail.com"
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git config --list
+user.name=skandakn252
+user.email=skandakn252@gmail.com
+advice.defaultbranchname=false
+init.defaultbranch=main
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+skandakn252@1BI25CS252:~/skandakn252/exp10$ echo "File 1" >> f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git add f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git commit -m "1st commit"
+[main (root-commit) 930d1b1] 1st commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ echo "File 2" >> f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git add f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git commit -m "2nd commit"
+[main 2bebf79] 2nd commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ echo "File 3" >> f3.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git add f3.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git commit -m "3rd commit"
+[main 733d8d1] 3rd commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f3.txt
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git log --oneline
+733d8d1 (HEAD -> main) 3rd commit
+2bebf79 2nd commit
+930d1b1 1st commit
+skandakn252@1BI25CS252:~/skandakn252/exp10$ git log --author="skandakn252" --since="2026-09-15" --until="2026-11-26"
+commit 733d8d100b1458fe1ccd959bcb7f3f332f4c521d (HEAD -> main)
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:08:52 2026 +0530
+
+    3rd commit
+
+commit 2bebf79ca29dadfd8c702dc2e069f838439cdb6f
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:08:35 2026 +0530
+
+    2nd commit
+
+commit 930d1b1756190bbb1049a32a4fa239298d35dbab
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:08:03 2026 +0530
+
+    1st commit
+```
+
+### **Execution Screenshot:**
+<div align="center">
+  <img src="screenshots/exp10.png" alt="Experiment 10 Execution" width="900px" style="border:1px solid #555; border-radius:6px;"/>
+</div>
+
+---
+
+## **Experiment 11. Analysing Git History (Display Last Five Commits)**
+
+### **Aim / Problem Statement:**
+Write the command to display only the last five commits in the repository's commit history.
+
+### **Theoretical Concept:**
+In repositories with long histories, viewing the complete log output is cumbersome. Passing `-n <count>` (or `-<count>`, such as `git log -n 5`) limits the `git log` output to the `<count>` most recent commits reachable from `HEAD` in reverse chronological order.
+
+### **Step-by-Step Procedure:**
+1. Create and enter workspace: `mkdir exp11 && cd exp11 && git init`
+2. Configure user credentials (`skandakn252` / `skandakn252@gmail.com`)
+3. Create six commits across `f1.txt` through `f6.txt` (`"1st Commit"` through `"6th Commit"`)
+4. Display the most recent 5 commits: `git log -n 5`
+
+### **Terminal Output:**
+```text
+skandakn252@1BI25CS252:~/skandakn252$ mkdir exp11
+skandakn252@1BI25CS252:~/skandakn252$ cd exp11
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git init
+Initialized empty Git repository in /home/skandakn252/skandakn252/exp11/.git/
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git config --global user.name "skandakn252"
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git config --global user.email "skandakn252@gmail.com"
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git config --list
+user.name=skandakn252
+user.email=skandakn252@gmail.com
+advice.defaultbranchname=false
+init.defaultbranch=main
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+skandakn252@1BI25CS252:~/skandakn252/exp11$ echo "File 1" >> f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git add f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git commit -m "1st Commit"
+[main (root-commit) 8ca2a4f] 1st Commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f1.txt
+...
+skandakn252@1BI25CS252:~/skandakn252/exp11$ echo "File 6" >> f6.txt
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git add f6.txt
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git commit -m "6th Commit"
+[main d8f4f72] 6th Commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f6.txt
+skandakn252@1BI25CS252:~/skandakn252/exp11$ git log -n 5
+commit d8f4f7286f7d70b31158f20e2eae6d69e4d76020 (HEAD -> main)
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:20:35 2026 +0530
+
+    6th Commit
+
+commit 69e4fba57c2c3dcc97d5c1d3961945fc619f6084
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:20:16 2026 +0530
+
+    5th Commit
+
+commit 0c6507f19048cdb07ca0ede525d84dbaacf31f0e
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:20:00 2026 +0530
+
+    4th Commit
+
+commit 9cb30807e3738f65082b92777d034efd5aac898c
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:19:46 2026 +0530
+
+    3rd Commit
+
+commit 14f36fb05fe91ff0f6cdbedbdfe786663b63ede1
+Author: skandakn252 <skandakn252@gmail.com>
+Date:   Thu Nov 26 14:19:30 2026 +0530
+
+    2nd Commit
+```
+
+### **Execution Screenshot:**
+<div align="center">
+  <img src="screenshots/exp11.png" alt="Experiment 11 Execution" width="900px" style="border:1px solid #555; border-radius:6px;"/>
+</div>
+
+---
+
+## **Experiment 12. Changing Git History (Undo Commit via `git revert`)**
+
+### **Aim / Problem Statement:**
+Write the command to safely undo the changes introduced by a specific commit ID while preserving repository commit history.
+
+### **Theoretical Concept:**
+Unlike `git reset`, which rewrites and deletes commit history, `git revert <commit-id>` creates a brand-new commit whose changes are the exact inverse of the targeted commit. This safely undoes erroneous additions, deletions, or edits on shared branches without breaking collaborators' local histories.
+
+### **Step-by-Step Procedure:**
+1. Create and enter workspace: `mkdir exp12 && cd exp12 && git init`
+2. Configure user credentials (`skandakn252` / `skandakn252@gmail.com`)
+3. Commit `f1.txt` (`"1st commit"`) and `f2.txt` (`"2nd commit"`)
+4. View commit hashes: `git log --oneline`
+5. Undo the second commit (`4d9357b`): `git revert 4d9357b`
+6. Verify revert commit in history: `git log --oneline`
+
+### **Terminal Output:**
+```text
+skandakn252@1BI25CS252:~/skandakn252$ mkdir exp12
+skandakn252@1BI25CS252:~/skandakn252$ cd exp12
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git init
+Initialized empty Git repository in /home/skandakn252/skandakn252/exp12/.git/
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git config --global user.name "skandakn252"
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git config --global user.email "skandakn252@gmail.com"
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git config --list
+user.name=skandakn252
+user.email=skandakn252@gmail.com
+advice.defaultbranchname=false
+init.defaultbranch=main
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+skandakn252@1BI25CS252:~/skandakn252/exp12$ echo "File 1" >> f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git add f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git commit -m "1st commit"
+[main (root-commit) 7a59ccf] 1st commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f1.txt
+skandakn252@1BI25CS252:~/skandakn252/exp12$ echo "File 2" >> f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git add f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git commit -m "2nd commit"
+[main 4d9357b] 2nd commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git log --oneline
+4d9357b (HEAD -> main) 2nd commit
+7a59ccf 1st commit
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git revert 4d9357b
+[main a9229c8] Revert "2nd commit"
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 f2.txt
+skandakn252@1BI25CS252:~/skandakn252/exp12$ git log --oneline
+a9229c8 (HEAD -> main) Revert "2nd commit"
+4d9357b 2nd commit
+7a59ccf 1st commit
+```
+
+### **Execution Screenshot:**
+<div align="center">
+  <img src="screenshots/exp12.png" alt="Experiment 12 Execution" width="900px" style="border:1px solid #555; border-radius:6px;"/>
 </div>
 
 ---
